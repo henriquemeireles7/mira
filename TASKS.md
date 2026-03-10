@@ -6,7 +6,7 @@
 
 ## Active Tasks
 
-- [ ] Configure web research capability (search + reading workflow)
+- [x] Configure web research capability (search + reading workflow)
 - [ ] Configure private GitHub repo for workspace backups/versioning
 - [ ] Review and apply OpenClaw best practices
 - [ ] Perform VPS security hardening plan
@@ -15,6 +15,8 @@
 - [ ] Verify Mira can access core business systems safely
 
 ## Notes
+
+- Built-in OpenClaw web search/fetch is already available and working.
 
 - Do basic file configuration first.
 - Keep secrets out of chat and out of git.
