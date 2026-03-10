@@ -97,7 +97,7 @@ Process:
 1. Create new durable-value files from conversations when needed.
 2. Periodically read root non-core files and files in `optimization/`.
 3. Extract the valuable durable information.
-4. Merge it into core files (`AGENTS.md`, `SOUL.md`, `USER.md`, `MEMORY.md`, `TOOLS.md`, `HEARTBEAT.md`).
+4. Merge it into core files (`AGENTS.md`, `SOUL.md`, `USER.md`, `MEMORY.md`, `TOOLS.md`, `HEARTBEAT.md`). Do not treat `OPERATOR_MODEL.md`, `DECISIONS.md`, or `INFRA.md` as core files.
 5. Reduce duplication and rewrite compactly for machine interpretation.
 6. If there is uncertainty, summarize proposed changes and ask concise questions with options.
 7. After approval, archive processed files into dated optimization folders under `optimization/`.

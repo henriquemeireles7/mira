@@ -5,6 +5,7 @@
 - OS: Ubuntu 25.10
 - Running in: VPS
 - Provider: Contabo VPS
+- Runtime shape: Mira control-plane on OpenClaw; background coding via Claude Code; product repos separate from brain repo
 
 ## Available Tools
 
@@ -50,7 +51,19 @@
 ## API Keys & Services
 
 (DO NOT store actual keys here. Just note which services are configured.)
-- GitHub — Henry says configured
-- Supabase — Henry says configured
+- GitHub — configured; `gh` auth works
+- Supabase — configured; CLI installed
 - Telegram — configured in OpenClaw
+- 1Password — CLI installed; vault `Mira`; service account works when env is loaded
+- Vercel — CLI installed
+- Playwright — available via `npx`
+- Sentry — CLI installed
 - Mira email (`mira.kaz@agentmail.to`) — account exists; access method not configured yet
+
+## Infrastructure Notes
+
+- Brain repo: `mira` (private, pushed)
+- Product repos: `infoclaw`, `adloop`
+- OpenClaw gateway is loopback-bound
+- Current gaps: plaintext secrets still need migration, external visibility/dashboard not built yet, config hardening still in progress
+- Desired pattern: 1Password-backed secrets, background coding isolation, runtime-generated observability, reuse Mira infra patterns inside Infoclaw where possible

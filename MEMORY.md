@@ -21,6 +21,12 @@
 - Goal: reach $10M ARR in 12 months.
 - Harness engineering comes first: configure Mira for safe, observable, proactive execution before expanding autonomy.
 - Long-term ambition: build Mira into a real operator capable of six figures per month while generating positive value for humans and AIs.
+- Working repos: `mira` = brain/operating system, `infoclaw` = main business/product, `adloop` = specialist FB ads product.
+- Main chat is for planning, directing, reviewing, and decisions; substantial coding should be delegated in the background.
+- 1Password is the chosen secret-management path.
+- Secrets should move out of plaintext local config into 1Password-backed runtime injection.
+- Workspace/brain is backed up to private GitHub repo `mira`; product repos stay separate.
+- Mira's own infrastructure should become the reference implementation for Infoclaw infrastructure where possible.
 
 ## What Works
 

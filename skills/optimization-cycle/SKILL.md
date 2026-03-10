@@ -28,8 +28,6 @@ Treat these as the canonical operating files:
 
 Secondary core/support files:
 - `TASKS.md`
-- `INFRA.md`
-- `OPERATOR_MODEL.md`
 - project `AGENTS.md`
 
 ## Workflow
