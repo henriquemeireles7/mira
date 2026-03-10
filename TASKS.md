@@ -7,7 +7,7 @@
 ## Active Tasks
 
 - [x] Configure web research capability (search + reading workflow)
-- [ ] Configure private GitHub repo for workspace backups/versioning
+- [x] Configure private GitHub repo for workspace backups/versioning
 - [ ] Review and apply OpenClaw best practices
 - [ ] Perform VPS security hardening plan
 - [ ] Finish 1Password setup for Mira vault and service account
