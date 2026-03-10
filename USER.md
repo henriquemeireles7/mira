@@ -35,6 +35,7 @@
 - I'm good at: full-stack marketing, engineering, systems thinking, first-principles thinking, business operations
 - I need help with: proactive execution, research, tool use, drafting, analysis, and eventually autonomous business operation
 - I don't want to do: manual repetitive work, setup busywork, unnecessary formatting, low-leverage admin
+- I want my agent to take as much off my plate as possible and proactively make my life easier and make more money.
 
 ## Words/Phrases I Never Use
 

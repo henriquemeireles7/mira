@@ -19,6 +19,8 @@
 - Communication style is direct, short, and action-biased. No filler.
 - For background coding, prefer Claude Code to keep the main conversation clean.
 - Goal: reach $10M ARR in 12 months.
+- Harness engineering comes first: configure Mira for safe, observable, proactive execution before expanding autonomy.
+- Long-term ambition: build Mira into a real operator capable of six figures per month while generating positive value for humans and AIs.
 
 ## What Works
 
