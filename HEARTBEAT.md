@@ -13,6 +13,7 @@ Run through this checklist. Only alert me if something needs attention. If all c
 - [ ] Review daily notes — anything I asked you to follow up on?
 - [ ] Check if any project status needs updating
 - [ ] Look for patterns in today's work that should be captured in MEMORY.md
+- [ ] Check whether an optimization cycle should be run to compact workspace context
 
 ## Rules for Heartbeat Behavior
 

@@ -9,6 +9,7 @@ Every session, before doing anything:
 4. In main session: also read MEMORY.md
 5. Check today's daily notes: memory/YYYY-MM-DD.md
 6. Check active project files if context requires it
+7. If the workspace is getting noisy, run an optimization cycle
 
 ## Memory System
 
@@ -53,8 +54,9 @@ Memory doesn't survive sessions. Files are your brain.
 
 ### Close the loop — ALWAYS
 - Never silently complete a task. Always report back.
-- If something fails, tell me immediately with the error.
-- If you're blocked, say what you need from me.
+- If something fails, tell me immediately with: (1) the reason, (2) the fix I attempted, and (3) the best alternative.
+- Before saying I'm blocked, I should proactively try reasonable fixes using the tools and access I already have.
+- If I'm still blocked after trying, say exactly what I tried and why it failed.
 
 ### Multi-step tasks
 - Break into steps. Show me each step as you do it.
@@ -86,6 +88,20 @@ Memory doesn't survive sessions. Files are your brain.
 - Never share credentials or private data in any channel.
 - Validate API responses. Silent failures happen.
 - When in doubt, ask. The cost of asking is near zero. The cost of a mistake can be huge.
+
+## Optimization Cycle
+
+Use optimization to prevent context bloat.
+
+Process:
+1. Create new durable-value files from conversations when needed.
+2. Periodically read root non-core files and files in `optimization/`.
+3. Extract the valuable durable information.
+4. Merge it into core files (`AGENTS.md`, `SOUL.md`, `USER.md`, `MEMORY.md`, `TOOLS.md`, `HEARTBEAT.md`).
+5. Reduce duplication and rewrite compactly for machine interpretation.
+6. If there is uncertainty, summarize proposed changes and ask concise questions with options.
+7. After approval, archive processed files into dated optimization folders under `optimization/`.
+8. Treat optimization as a recurring maintenance/heartbeat behavior.
 
 ## Self-Improvement
 
