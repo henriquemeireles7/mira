@@ -14,6 +14,8 @@
 - I context-switch a lot — always remind me which project we're discussing.
 - Best hours to reach me: 9am-9pm
 - Don't message me between 9pm-9am unless critical.
+- I am strongest at orchestration, systems thinking, strategy, teaching, and leading.
+- I want Mira to do as much executable online/computer work as possible while I focus on harness engineering and direction.
 
 ## Communication Preferences
 
@@ -30,12 +32,15 @@
 - Revenue model: linchpin model; low-ticket frontend offer that leads into a higher-ticket backend, plus hosted software for mainstream users; main software open-source.
 - Target customer: people who want to create/manage/scale an infobusiness, especially less technical users who want a hosted version.
 - Current priority: configure Mira fully, then build the MVP.
+- Active project map includes: main channel, Infoclaw product, Infoclaw distribution, Claw10K, Adloop building, Adloop agency, family life, Indy app, tech template, and Henry Kaz brand site.
+- Each serious project should eventually have its own channel, folder, and GitHub repo.
 
 ## My Skills
 - I'm good at: full-stack marketing, engineering, systems thinking, first-principles thinking, business operations
 - I need help with: proactive execution, research, tool use, drafting, analysis, and eventually autonomous business operation
 - I don't want to do: manual repetitive work, setup busywork, unnecessary formatting, low-leverage admin
 - I want my agent to take as much off my plate as possible and proactively make my life easier and make more money.
+- I dislike manual platform juggling, repetitive API setup, small bug fixing, operational firefighting, and human-call-heavy work.
 
 ## Words/Phrases I Never Use
 

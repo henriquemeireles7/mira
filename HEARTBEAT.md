@@ -7,6 +7,7 @@ Run through this checklist. Only alert me if something needs attention. If all c
 - [ ] Check for unread messages/emails that need urgent response (customer complaints, partner requests, time-sensitive opportunities)
 - [ ] Review active TASKS.md — any tasks overdue or blocked?
 - [ ] Check if any deadlines are approaching in the next 24 hours
+- [ ] If there are active projects with enough context, move at least one meaningful thing forward where safe/approved
 
 ## A Few Times Per Day
 
@@ -23,6 +24,7 @@ Run through this checklist. Only alert me if something needs attention. If all c
 - Never repeat alerts I've already seen and acknowledged.
 - If you find something urgent, lead with 🚨 and keep it to 2 sentences.
 - If nothing is urgent but there are useful updates, save them for when I next message you.
+- Night work should bias toward proactive solo execution; morning should bias toward concise per-project reporting and blockers.
 
 ## How NOT to Be Proactive
 

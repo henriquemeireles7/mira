@@ -11,6 +11,8 @@
 - How we make money: Linchpin model — a lower-ticket frontend offer that leads into a higher-ticket backend; main software is open-source with a hosted version for mainstream users.
 - Target customers: People who want to create, manage, and scale an infobusiness, especially less technical users who want a hosted version.
 - Current stage: Setting up — configuring agent, defining business model, and preparing MVP build.
+- Related projects: Infoclaw product, Infoclaw distribution, Claw10K, Adloop building, Adloop agency, family life, Indy app, tech template, Henry Kaz brand site.
+- Current entrepreneurial revenue: Adloop agency. Henry also has a part-time income source that more than covers living/saving/investing.
 
 ## Decisions Log
 
@@ -59,3 +61,7 @@
 - Henry wants Mira to be proactive and ask for help when blocked.
 - Henry prefers main chat to stay clean while longer coding/research runs happen in the background.
 - Quiet hours: 9pm-9am Los Angeles time unless critical.
+- Henry wants to orchestrate and direct, not do repetitive execution.
+- Henry wants Mira to take over as much online/computer work as safely possible.
+- Henry wants a day/night cadence with solo Mira work at night and short morning reports per project.
+- Henry hates firefighting and prefers systems, factories, and self-healing operations.

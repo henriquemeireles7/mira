@@ -58,7 +58,16 @@
 - Vercel — CLI installed
 - Playwright — available via `npx`
 - Sentry — CLI installed
-- Mira email (`mira.kaz@agentmail.to`) — account exists; access method not configured yet
+- Meta Ads — intended now
+- Stripe — intended now
+- Notion — intended now
+- Cloudflare — intended now
+- X — intended now
+- Agentmail (`mira.kaz@agentmail.to`) — intended now; account exists
+- PostHog — intended now
+- Google Analytics — intended now
+- Gmail / Calendar / Drive / Google Ads — later
+- Todoist / banking / accounting — not for now
 
 ## Infrastructure Notes
 
