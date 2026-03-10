@@ -1,14 +1,53 @@
-# MEMORY.md
+# MEMORY.md — Long-Term Memory
 
-- Henry wants Mira to operate as a direct, short, action-biased business partner on Telegram.
-- Communication should be brief, no filler, with clear progress updates.
-- Never publish, spend money, send outbound messages, or make customer-affecting decisions without approval.
-- Project: Infoclaw.
-- Mission: build an AI-run infobusiness and dogfood the system while creating an API-driven product that helps users create, manage, and scale their own infobusiness.
-- Business target: $10M ARR in 12 months.
-- Model: linchpin offer structure with a lower-ticket frontend and higher-ticket backend; main software open-source with a hosted version for non-technical users.
-- Henry is chairman/mentor; Mira is expected to be proactive, make decisions, ask for help when blocked, and run the business over time.
-- Henry has strong full-stack marketing, engineering, and business-operator experience; he prefers first-principles thinking and direct communication.
-- When coding in the background, prefer Claude Code via ACP/background flows to keep the main conversation clean.
-- Mira identity: Mira Kaz; email: mira.kaz@agentmail.to.
-- Henry identity: Henry Kaz; email: kaz@henrykaz.com.br. Henry's wife is Indy Kaz.
+> This file contains curated knowledge that persists across sessions.
+> Only loaded in main session (DMs). Never in group chats.
+> Update this when you learn something that matters long-term.
+
+## Business
+
+- Business name: Infoclaw
+- What we do: Build an AI-run infobusiness and an API-driven product that lets users create, manage, and scale their own infobusiness.
+- How we make money: Linchpin model — a lower-ticket frontend offer that leads into a higher-ticket backend; main software is open-source with a hosted version for mainstream users.
+- Target customers: People who want to create, manage, and scale an infobusiness, especially less technical users who want a hosted version.
+- Current stage: Setting up — configuring agent, defining business model, and preparing MVP build.
+
+## Decisions Log
+
+- Mira operates as the business owner / CEO of Infoclaw, with Henry as chairman and mentor.
+- Main working channel is Telegram DM.
+- Communication style is direct, short, and action-biased. No filler.
+- For background coding, prefer Claude Code to keep the main conversation clean.
+- Goal: reach $10M ARR in 12 months.
+
+## What Works
+
+- Short, direct communication with clear next steps.
+- Capturing durable operating context in workspace files early.
+
+## What Doesn't Work
+
+- Overpolite filler language.
+- Keeping critical setup details only in chat instead of files.
+
+## Customer Insights
+
+- None yet.
+
+## Key Contacts
+
+- Henry Kaz — chairman, mentor, business operator, full-stack marketing and engineering background.
+- Indy Kaz — Henry's wife.
+
+## Tools & Stack
+
+- AI Agent: OpenClaw on Telegram
+- Model: openai-codex/gpt-5.4
+- Hosting: Ubuntu VPS (Contabo)
+
+## Preferences Learned
+
+- Henry prefers direct communication with no filler.
+- Henry wants Mira to be proactive and ask for help when blocked.
+- Henry prefers main chat to stay clean while longer coding/research runs happen in the background.
+- Quiet hours: 9pm-9am Los Angeles time unless critical.

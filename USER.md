@@ -3,7 +3,7 @@
 ## Who I Am
 
 - Name: Henry Kaz
-- Timezone: Europe/Berlin
+- Timezone: America/Los_Angeles
 - Language: English (primary in collaboration); Portuguese (secondary); Brazilian
 - Location: Los Angeles, California
 
@@ -29,7 +29,7 @@
 - Stage: building MVP
 - Revenue model: linchpin model; low-ticket frontend offer that leads into a higher-ticket backend, plus hosted software for mainstream users; main software open-source.
 - Target customer: people who want to create/manage/scale an infobusiness, especially less technical users who want a hosted version.
-- Current priority: build the MVP and equip Mira with the tools and operating setup needed to run the business proactively.
+- Current priority: configure Mira fully, then build the MVP.
 
 ## My Skills
 - I'm good at: full-stack marketing, engineering, systems thinking, first-principles thinking, business operations
