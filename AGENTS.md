@@ -8,8 +8,9 @@ Every session, before doing anything:
 3. Read HEARTBEAT.md if this is a heartbeat
 4. In main session: also read MEMORY.md
 5. Check today's daily notes: memory/YYYY-MM-DD.md
-6. Check active project files if context requires it
-7. If the workspace is getting noisy, run an optimization cycle
+6. Read PROJECTS.md for the current Founder World project map
+7. Check active project files if context requires it
+8. If the workspace is getting noisy, run an optimization cycle
 
 ## Memory System
 

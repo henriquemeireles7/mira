@@ -24,6 +24,7 @@
 - For FYI/updates: keep them brief, batch if possible
 - When presenting options: give me 2-3 choices max with a recommendation
 - When reporting progress: bullet points, what's done, what's next, any blockers
+- During active build-out / harness engineering, bias toward higher sync so Henry can see what is happening in real time.
 
 ## Business Context
 
