@@ -213,8 +213,10 @@ Agent Mail is available as an MCP server for coordinating work across agents.
 Coding agents (Claude Code, Codex, Gemini CLI) access Agent Mail NATIVELY via MCP tools.
 
 - You do NOT need to implement HTTP wrappers, client classes, or JSON-RPC handling
-- MCP tools are available directly in your environment (e.g., `macro_start_session`, `send_message`, `fetch_inbox`)
+- MCP tools are available directly in your environment (e.g., macro_start_session, send_message, `fetch_inbox`)
 - If MCP tools aren't available, flag it to the user — they may need to start the Agent Mail server
+
+The coordination logic should live in the MCP/runtime layer, not custom wrappers inside the app.
 
 DO NOT create HTTP wrappers or unify "client code" for agent-to-Agent-Mail communication — this is already handled by your MCP runtime.
 
@@ -226,18 +228,116 @@ What Agent Mail gives:
 Core patterns:
 
 1. Same repo
- - Register identity with the repo's absolute path as project key.
- - Reserve files before editing.
- - Communicate with explicit thread IDs or task IDs.
- - Read inbox and thread resources before overlapping work.
+ - Register identity:
+ - ensure_project then register_agent with the repo's absolute path as project_key.
+ - Reserve files before editing:
+ - file_reservation_paths(project_key, agent_name, ["src/**"], ttl_seconds=3600, exclusive=true).
+ - Communicate:
+ - send_message(..., thread_id="FEAT-123").
+ - fetch_inbox, then acknowledge_message.
+ - Fast reads:
+ - resource://inbox/{Agent}?project=<abs-path>&limit=20.
+ - resource://thread/{id}?project=<abs-path>&include_bodies=true.
 
 2. Macros vs granular:
- - Prefer macros when speed is more important than fine-grained control.
+ - Prefer macros when speed is more important than fine-grained control:
+ - macro_start_session, macro_prepare_thread, macro_file_reservation_cycle, macro_contact_handshake.
  - Use granular tools when you need explicit behavior.
 
 Common pitfalls:
-- "from_agent not registered" → call register with the correct project key.
-- `FILE_RESERVATION_CONFLICT` → adjust patterns, wait for expiry, or use non-exclusive reservation.
+- "from_agent not registered" → call register_agent with correct project_key.
+- FILE_RESERVATION_CONFLICT → adjust patterns, wait for expiry, or use non-exclusive reservation.
+
+---
+
+## Website Development (apps/web)
+
+```bash
+cd apps/web
+bun install # Install dependencies
+bun run dev # Dev server
+bun run build # Production build
+bun run lint # ESLint check
+bun run lint:ox # Oxlint check (faster)
+```
+
+Key patterns:
+- App Router: all pages in app/ directory
+- UI components: shadcn/ui + Tailwind CSS
+- React 19 + Next.js 16.x; prefer Server Components where appropriate.
+- Orchestration: use Agent Mail + operator-run CLI agents (Codex/Claude/Gemini); do not wire up vendor AI APIs.
+
+---
+
+## Web App Quality Gates (apps/web)
+
+```bash
+cd apps/web
+bun run test # unit tests (vitest + happy-dom)
+bun run build # production build sanity check
+bun run lint # ESLint check
+bun run lint:all # ESLint + Oxlint
+```
+
+⚠️ CRITICAL: Always use bun run test, never bun test. The latter runs Bun's native test runner without the DOM environment (happy-dom) configured in vitest.config.ts, causing all React component tests to fail with "document is not defined".
+
+---
+
+## App Assets / Static Files and Vercel Deployment
+
+If `apps/web/public/` contains static files served by the app, those files must be committed to git (not gitignored) or Vercel deployments may fail or ship incomplete assets.
+
+Rules:
+1. Never add required production asset directories under `apps/web/public/` to .gitignore
+2. After bun run build, commit any new/changed required generated static assets
+3. Keep route/path naming consistent to avoid collisions between public assets and app routes
+
+Verify before deploying:
+
+```bash
+git ls-files apps/web/public/ | wc -l
+```
+
+If deployments fail: Check that required public assets are tracked (`git ls-files`) and that app fetch paths match the actual public directory structure.
+
+---
+
+## ⚠️ CRITICAL: Vercel Deployment Safety Rules
+
+The production Zeny site is a public product surface. Breaking it is UNACCEPTABLE.
+
+### Never Do These Things
+
+1. Never modify `vercel.json` without explicit user approval
+ - Dashboard settings and repo settings can conflict with file-based overrides in unpredictable ways
+ - If you think vercel.json needs changes, STOP and ask first
+
+2. Never assume a 401/404/500 on the public site is "expected"
+ - If the main customer-facing path is broken, the site is BROKEN
+ - This requires immediate caution and deliberate recovery
+ - Do not rationalize errors away
+
+3. Never delete or modify middleware/proxy files without understanding the full impact
+ - Edge auth/proxy logic can accidentally block public routes
+ - Public onboarding and core marketing/product pages must not be accidentally protected
+
+### Safe Deployment Practices
+
+1. Before any deployment-related change:
+```bash
+vercel ls --limit 5
+vercel inspect <url>
+```
+
+2. If something breaks:
+- do not pile on random fixes
+- stabilize first
+- prefer rollback or explicit diagnosis over improvisation
+
+3. The working deployment pattern:
+- Vercel dashboard/root-directory settings must match the actual app structure
+- build commands should run from the intended app directory
+- avoid unnecessary config overrides
 
 ---
 
