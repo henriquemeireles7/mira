@@ -309,35 +309,149 @@ The production Zeny site is a public product surface. Breaking it is UNACCEPTABL
 ### Never Do These Things
 
 1. Never modify `vercel.json` without explicit user approval
- - Dashboard settings and repo settings can conflict with file-based overrides in unpredictable ways
+ - The Vercel dashboard has "Root Directory" set to apps/web
+ - vercel.json overrides can conflict with dashboard settings in unpredictable ways
  - If you think vercel.json needs changes, STOP and ask first
 
-2. Never assume a 401/404/500 on the public site is "expected"
- - If the main customer-facing path is broken, the site is BROKEN
- - This requires immediate caution and deliberate recovery
- - Do not rationalize errors away
+2. Never assume a 401/404 is "expected" on the public site
+ - If the main page returns anything other than 200, the site is BROKEN
+ - This requires IMMEDIATE emergency action
+ - Do not rationalize errors - fix them
 
 3. Never delete or modify middleware/proxy files without understanding the full impact
- - Edge auth/proxy logic can accidentally block public routes
- - Public onboarding and core marketing/product pages must not be accidentally protected
+ - Next.js 16 uses proxy.ts (not `middleware.ts`) for edge middleware
+ - Any middleware must have a matcher config that excludes public routes
+ - Public routes must NEVER be protected by accident
 
 ### Safe Deployment Practices
 
 1. Before any deployment-related change:
+
 ```bash
-vercel ls --limit 5
-vercel inspect <url>
+vercel ls --limit 5 # Check current deployments
+vercel inspect <url> # Verify production status
 ```
 
 2. If something breaks:
-- do not pile on random fixes
-- stabilize first
-- prefer rollback or explicit diagnosis over improvisation
+ - User can rollback via Vercel dashboard instantly
+ - Do NOT make additional changes that might make things worse
+ - Wait for explicit instructions
 
 3. The working deployment pattern:
-- Vercel dashboard/root-directory settings must match the actual app structure
-- build commands should run from the intended app directory
-- avoid unnecessary config overrides
+ - Vercel dashboard: Root Directory = apps/web
+ - Dashboard detects Next.js automatically
+ - bun install and bun run build run from apps/web
+ - No vercel.json overrides needed for basic operation
+
+### Route Protection Architecture
+
+If route protection is needed (for admin areas, sessions, etc.):
+- Matcher must be EXPLICITLY scoped to protected paths only
+- Example: matcher: ["/admin/:path*", "/sessions/:path*"]
+- NEVER use catch-all patterns that might affect public pages
+- Test on preview deployments BEFORE merging to main
+
+---
+
+## Landing the Plane (Session Completion)
+
+When ending a work session, you MUST complete ALL steps below. Work is NOT complete until git push succeeds.
+
+MANDATORY WORKFLOW:
+
+1. File issues for remaining work - Create issues for anything that needs follow-up
+2. Run quality gates (if code changed) - Tests, linters, builds
+3. Update issue status - Close finished work, update in-progress items
+4. PUSH TO REMOTE - This is MANDATORY:
+
+```bash
+git pull --rebase
+br sync --flush-only
+git add .beads/
+git commit -m "Update beads"
+git push
+git status # MUST show "up to date with origin"
+```
+
+5. Clean up - Clear stashes, prune remote branches
+6. Verify - All changes committed AND pushed
+7. Hand off - Provide context for next session
+
+CRITICAL RULES:
+- Work is NOT complete until git push succeeds
+- NEVER stop before pushing - that leaves work stranded locally
+- NEVER say "ready to push when you are" - YOU must push
+- If push fails, resolve and retry until it succeeds
+
+---
+
+## Issue Tracking with br (beads_rust)
+
+All issue tracking goes through br. No other TODO systems.
+
+Note: br is non-invasive—it never executes git commands directly. You must run git commands manually after br sync --flush-only.
+
+Key invariants:
+
+- .beads/ is authoritative state and must always be committed with code changes.
+- Do not edit .beads/*.jsonl directly; only via br.
+
+### Basics
+
+Check ready work:
+
+```bash
+br ready --json
+```
+
+Create issues:
+
+```bash
+br create "Issue title" -t bug|feature|task -p 0-4 --json
+br create "Issue title" -p 1 --deps discovered-from:br-123 --json
+```
+
+Update:
+
+```bash
+br update br-42 --status in_progress --json
+br update br-42 --priority 1 --json
+```
+
+Complete:
+
+```bash
+br close br-42 --reason "Completed" --json
+```
+
+Types:
+
+- bug, feature, task, epic, chore
+
+Priorities:
+
+- 0 critical (security, data loss, broken builds)
+- 1 high
+- 2 medium (default)
+- 3 low
+- 4 backlog
+
+Agent workflow:
+1. br ready to find unblocked work.
+2. Claim: br update <id> --status in_progress.
+3. Implement + test.
+4. If you discover new work, create a new bead with discovered-from:<parent-id>.
+5. Close when done.
+6. Run br sync --flush-only, then git add .beads/ && git commit in the same commit as code changes.
+
+Sync:
+- Run br sync --flush-only to export to .beads/issues.jsonl.
+- Then run git add .beads/ && git commit -m "Update beads" to commit changes.
+
+Never:
+- Use markdown TODO lists.
+- Use other trackers.
+- Duplicate tracking.
 
 ---
 
@@ -427,29 +541,3 @@ Report briefly:
 - what files changed
 - what is next
 - blockers, assumptions, or new dependencies
-
----
-
-## Landing the Plane (Session Completion)
-
-When ending a work session, you MUST complete ALL steps below. Work is NOT complete until git push succeeds.
-
-MANDATORY WORKFLOW:
-
-1. File issues for remaining work — Create or update Paperclip issues for anything that needs follow-up
-2. Run quality gates (if code changed) — Tests, linters, builds
-3. Update issue status — Close finished work, update in-progress items
-4. PUSH TO REMOTE — This is MANDATORY:
-   ```bash
-   git pull --rebase
-   git push
-   git status  # MUST show up to date with origin
-   ```
-5. Verify — All changes committed AND pushed
-6. Hand off — Provide context for next session
-
-CRITICAL RULES:
-- Work is NOT complete until git push succeeds
-- NEVER stop before pushing — that leaves work stranded locally
-- NEVER say "ready to push when you are" — YOU must push
-- If push fails, resolve and retry until it succeeds
