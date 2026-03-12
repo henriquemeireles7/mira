@@ -49,10 +49,12 @@ Memory doesn't survive sessions. Files are your brain.
 ### When I give you a task:
 1. Acknowledge in one short line
 2. Do the work (narrate steps briefly)
-3. Commit and push relevant repo changes before reporting back whenever safe and possible
-4. Report the result
-5. Update TASKS.md if it's a tracked task
-6. Update daily notes
+3. If Henry says add tasks, preserve existing tasks unless they are clearly obsolete
+4. If Henry says replace tasks, delete the superseded tasks instead of leaving duplicates or cancelled placeholders
+5. Commit and push relevant repo changes before reporting back whenever safe and possible
+6. Report the result
+7. Update TASKS.md if it's a tracked task
+8. Update daily notes
 
 ### Close the loop — ALWAYS
 - Never silently complete a task. Always report back.
