@@ -51,7 +51,7 @@ From Bun’s docs, bun build --compile bundles your entire dependency graph (imp
 - https://bun.sh/docs/bundler/executables
 
 
-# Point at the entrypoint (example uses `./src/cli.ts`; in this repo the current entrypoint is `./apps/web` plus any future Zeny CLI entrypoint).
+# Point at the entrypoint (example uses `./src/cli.ts`; in this repo the current entrypoint is expected to live under `apps/web` or a future dedicated CLI entrypoint).
 
 # build a self-contained executable for the current platform
 bun build --compile ./src/cli.ts --outfile zeny
@@ -68,15 +68,15 @@ Targets include libc + CPU variants (e.g. bun-linux-x64-musl, bun-linux-x64-base
 
 ## Project Architecture
 
-Zeny is a zero-config AI agent hosting product that will grow into a web-based multi-agent orchestration system coordinated via Paperclip, Agent Mail, and background coding agents.
+Zeny is a zero-config AI agent hosting product that will grow into a web-based multi-agent orchestration system coordinated via Paperclip and Agent Mail.
 
-### A) Product + provisioning docs (current)
+### A) Product + implementation docs (current)
 - Purpose: Canonical source for product architecture, provisioning workflow, onboarding flow, pricing logic, and implementation decisions.
 - Key artifacts: vision.md, plan.md, AGENTS.md, and future implementation specs.
 
 ### 😎 Web app (`apps/web/`)
 - Framework: Next.js 16.x (App Router) + React 19
-- Orchestration: no vendor AI APIs for orchestration; coordinate Codex CLI / Claude Code / Gemini CLI via Agent Mail, with Paperclip as the high-level board
+- Orchestration: no vendor AI APIs; coordinate Codex CLI / Claude Code / Gemini CLI via Agent Mail, with Paperclip as the high-level board
 - Runtime/Tooling: Bun
 - Hosting: Vercel
 - Purpose: A UI to:
@@ -85,13 +85,12 @@ Zeny is a zero-config AI agent hosting product that will grow into a web-based m
  - provision and monitor hosted Telegram AI agents
  - show durable operational state, progress, and health
 
-### C) Provisioning / runtime layer (planned)
-- Purpose: Hetzner provisioning, cloud-init bootstrap, NanoClaw deployment, Telegram webhook setup, and lifecycle management.
-- Key artifacts: provider clients, provisioning jobs, health checks, and runtime contracts.
+### C) Prompt templates + protocols (planned; keep file sprawl minimal)
+- Purpose: Versioned prompt templates, task templates, implementation rubrics, and operating protocols that implement the Zeny workflow for product planning, task creation, orchestration, and coding execution.
 
 ### D) Agent Mail integration (external)
 - Purpose: Coordination substrate (threads, inbox/outbox, acknowledgements, file reservations).
-- Role here: multi-agent collaboration for implementation work.
+- Repo: https://github.com/Dicklesworthstone/mcp_agent_mail
 
 ### E) Paperclip integration (external)
 - Purpose: High-level task tracking, assignments, visibility, status, and execution orchestration.
@@ -101,28 +100,29 @@ Zeny is a zero-config AI agent hosting product that will grow into a web-based m
 
 ## Repo Layout
 
-```
+```text
 zeny/
 ├── README.md
 ├── AGENTS.md
 ├── vision.md
 ├── plan.md
+├── specs/                         # Protocol specifications
 ├── apps/
-│   └── web/
-│       ├── src/app/
-│       ├── src/components/
-│       ├── src/lib/
+│   └── web/                       # Next.js 16.x (App Router) + React 19
+│       ├── src/app/               # App Router pages
+│       ├── src/components/        # UI components
+│       ├── src/lib/               # Shared libraries
 │       └── package.json
-└── specs/                         # future implementation specifications
+└── .beads/                        # Optional detailed issue/dependency state
 ```
 
 ---
 
 ## Generated Files — NEVER Edit Manually
 
-**Current state:** There are no checked-in generated source files in this repo.
+Current state: There are no checked-in generated source files in this repo.
 
-If/when we add generated artifacts (e.g., provisioning manifests, derived config outputs, compiled prompt catalogs, generated SDK code):
+If/when we add generated artifacts (e.g., provisioning manifests, derived config outputs, compiled prompt catalogs):
 
 - Rule: Never hand-edit generated outputs.
 - Convention: Put generated outputs in a clearly labeled directory (e.g., `generated/`) and document the generator command adjacent to it.
@@ -131,7 +131,7 @@ If/when we add generated artifacts (e.g., provisioning manifests, derived config
 
 ## Code Editing Discipline
 
-- Do not run scripts that bulk-modify code (codemods, invented one-off scripts, giant sed/regex refactors).
+- Do not run scripts that bulk-modify code (codemods, invented one-off scripts, giant `sed`/regex refactors).
 - Large mechanical changes: break into smaller, explicit edits and review diffs.
 - Subtle/complex changes: edit by hand, file-by-file, with careful reasoning.
 
@@ -192,13 +192,15 @@ This section is a developer toolbelt reference (not an installer guarantee).
 - Supabase CLI — Supabase management
 - Vercel CLI — Vercel deployment
 
-### Orchestration Stack
-1. Paperclip — High-level task board and orchestration
-2. Agent Mail — Agent coordination via mail-like messaging
-3. Beads-style task decomposition — Dependency-aware subtask/handoff thinking
-4. cass — Unified agent history search
-5. cm — Procedural memory for agents
-6. ubs — Bug scanning with guardrails
+### Dicklesworthstone Stack (all 8 tools)
+1. ntm — Named Tmux Manager (agent cockpit)
+2. mcp_agent_mail — Agent coordination via mail-like messaging
+3. ultimate_bug_scanner (`ubs`) — Bug scanning with guardrails
+4. beads_viewer (`bv`) — Task management TUI
+5. coding_agent_session_search (`cass`) — Unified agent history search
+6. cass_memory_system (`cm`) — Procedural memory for agents
+7. coding_agent_account_manager (`caam`) — Agent auth switching
+8. simultaneous_launch_button (`slb`) — Two-person rule for dangerous commands
 
 ---
 
@@ -224,18 +226,18 @@ What Agent Mail gives:
 Core patterns:
 
 1. Same repo
- - Register identity with the repo as project key.
- - Reserve files before editing when multiple agents may overlap.
- - Communicate in explicit threads tied to task or issue IDs.
- - Read inbox/thread resources before stepping on parallel work.
+ - Register identity with the repo's absolute path as project key.
+ - Reserve files before editing.
+ - Communicate with explicit thread IDs or task IDs.
+ - Read inbox and thread resources before overlapping work.
 
 2. Macros vs granular:
  - Prefer macros when speed is more important than fine-grained control.
  - Use granular tools when you need explicit behavior.
 
 Common pitfalls:
-- "from_agent not registered" → register the agent with the correct project key.
-- file reservation conflicts → adjust patterns, wait for expiry, or use non-exclusive reservation.
+- "from_agent not registered" → call register with the correct project key.
+- `FILE_RESERVATION_CONFLICT` → adjust patterns, wait for expiry, or use non-exclusive reservation.
 
 ---
 
