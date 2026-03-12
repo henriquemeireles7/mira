@@ -1,13 +1,13 @@
 # Agent Flywheel + Paperclip AGENTS Template
 
 Use this as a reusable abstraction for project-local `AGENTS.md` files.
-It borrows the strong parts of Agent Flywheel orchestration without tying us to any one branded implementation.
+It keeps the useful Agent Flywheel ideas, maps high-level work into Paperclip, and preserves the operational layer that coding agents need in real execution.
 
 ## Core operating model
 
 - Use **Paperclip** as the high-level system of record for projects, issues, ownership, and status.
 - Treat **repo files** as the execution context layer.
-- Treat **subtasks / dependency chains** in a Beads-like way: each task should have explicit prerequisites, concrete outputs, and the next handoff.
+- Treat **subtasks / dependency chains** in a Beads-like way: explicit prerequisites, concrete outputs, and clear next handoffs.
 - Use **background coding agents** for implementation work, but force them to reread project context before every task.
 - Prefer a compounding loop: plan -> task -> execute -> review -> update docs -> next task.
 
@@ -37,6 +37,31 @@ Mandatory read order:
 - If a task implies a new dependency or follow-up, write it back into the system.
 - If architecture changes, update `plan.md` in the same task.
 
+## Operational coordination layer
+
+### Agent Mail
+Use Agent Mail or an equivalent coordination substrate for multi-agent handoffs, inbox/outbox messaging, and file reservations when multiple agents may touch the same repo.
+
+Rules:
+- prefer native MCP/tool access when available
+- do not build custom wrappers if the runtime already exposes coordination tools
+- reserve files before overlapping edits when the coordination layer supports it
+- use explicit thread IDs or issue IDs to keep agent conversations tied to work items
+
+### Paperclip + Beads-style subtasks
+Use Paperclip for top-level issues. Treat detailed execution like Beads:
+- each task should have prerequisites
+- each task should produce a concrete artifact
+- each task should identify the next dependency or handoff
+- long tasks should be split into smaller child tasks or follow-ups instead of being tracked only in chat
+
+## Tooling / repo discipline
+- prefer the project's chosen package/runtime tools consistently
+- do not introduce alternative package managers or lockfiles unless approved
+- keep generated files clearly labeled and avoid editing them by hand
+- avoid bulk code rewrite scripts unless the task explicitly calls for them
+- keep logs structured and low-noise
+
 ## Task execution rule
 Every task should include:
 - why it matters now
@@ -51,6 +76,7 @@ Every task should include:
 - avoid hidden cross-module coupling
 - preserve provider/service boundaries
 - add tests around critical business or infrastructure paths
+- prefer explicit architecture over clever shortcuts
 
 ## Review / feedback loop
 After each task:
@@ -61,6 +87,11 @@ After each task:
 
 ## Safety / approvals
 State what needs human approval: money, production secrets, destructive actions, public messaging, major scope changes.
+
+Also include hard rules for:
+- no destructive filesystem actions without explicit approval
+- no irreversible git cleanup without explicit approval
+- no silent architecture drift
 
 ## Definition of done
 A task is done when:
@@ -79,4 +110,5 @@ It keeps the useful Agent Flywheel ideas:
 But it maps them onto our stack:
 - Paperclip for the high-level board
 - repo context files for durable project memory
-- optional Beads-like subtask thinking for detailed execution
+- Agent Mail for multi-agent coordination when needed
+- Beads-style dependency thinking for detailed execution

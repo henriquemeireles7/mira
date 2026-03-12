@@ -35,6 +35,25 @@ Treat Paperclip as the high-level board.
 Treat Beads-like thinking as the subtask layer: explicit dependencies, clear handoffs, and persistent execution context.
 Do not rely on chat memory as the source of truth.
 
+## Operational coordination
+
+### Agent Mail
+Use Agent Mail or an equivalent coordination layer when multiple agents work in parallel.
+
+Rules:
+- prefer native MCP/tool access when available
+- do not build custom wrappers if the runtime already exposes coordination tools
+- reserve files before overlapping edits when the coordination layer supports it
+- tie agent conversations and handoffs to task identifiers when possible
+
+### Paperclip + subtask handling
+Use Paperclip for top-level issues and ownership.
+For detailed execution, think in a Beads-like way:
+- every task should have a clear prerequisite state
+- every task should produce a concrete artifact
+- every task should identify the next dependency or handoff
+- if a task expands, write back follow-up tasks instead of leaving the detail only in chat
+
 ## Execution rules
 - Reread `plan.md` before every task, not just once per session
 - Treat `plan.md` as the default architecture boundary unless the task explicitly changes the plan
@@ -52,6 +71,23 @@ Do not rely on chat memory as the source of truth.
 - Add tests for critical provisioning, webhook, and lifecycle logic
 - Avoid hidden coupling between billing, provisioning, onboarding, and runtime components
 - Keep implementation aligned with the v1 scope in `plan.md`
+- Do not bulk-rewrite large areas with one-off scripts unless the task explicitly calls for that approach
+
+## Repo / tooling discipline
+- Follow the chosen project runtime and package manager consistently
+- Do not introduce extra lockfiles or alternate package managers without approval
+- Keep generated artifacts clearly labeled and do not hand-edit them unless the task explicitly requires it
+- Prefer structured, low-noise logs and operator-readable output
+
+## Safety / approvals
+Always ask before:
+- spending money on infrastructure beyond approved test usage
+- changing pricing publicly
+- exposing production credentials
+- sending customer-facing messages or publishing public onboarding copy
+- deleting live customer data
+- changing the core provider strategy without human review
+- running destructive filesystem or irreversible git cleanup commands
 
 ## Task execution rule
 Every task for this project should include:
@@ -71,15 +107,6 @@ After each task:
 - summarize what changed and what remains
 - identify the next task or dependency
 - push the updated state back into Paperclip and the repo
-
-## Safety / approvals
-Always ask before:
-- spending money on infrastructure beyond approved test usage
-- changing pricing publicly
-- exposing production credentials
-- sending customer-facing messages or publishing public onboarding copy
-- deleting live customer data
-- changing the core provider strategy without human review
 
 ## Definition of done
 A task is done when:
