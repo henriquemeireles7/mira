@@ -24,7 +24,7 @@
 - Folder: `projects/main-operations`
 - Focus: Henry-Mira coordination, operating cadence, decisions, reporting, task routing
 
-### B) Infoclaw Product
+### B) Infoclaw
 - Maps to: Channel B
 - Folder: `projects/infoclaw-product`
 - Focus: Infrastructure, courses, community, payments, SaaS, MVP build
@@ -39,7 +39,7 @@
 - Folder: `projects/claw10k`
 - Focus: $10K/mo infobusiness offer
 
-### E) Adloop Build
+### E) Adloop
 - Maps to: Channel E
 - Folder: `projects/adloop-build`
 - Focus: Open-source paid traffic tooling
@@ -54,10 +54,10 @@
 - Folder: `projects/family-life`
 - Focus: Personal ops and planning for Henry, Indy, Zoe
 
-### H) Indy App
+### H) Zeny
 - Maps to: Channel H
-- Folder: `projects/indy-app`
-- Focus: Indy's business setup and first external client of the Infoclaw methodology
+- Folder: `projects/zeny`
+- Focus: Zero-config hosted Telegram AI agent product
 
 ### I) Tech Template
 - Maps to: Channel I
