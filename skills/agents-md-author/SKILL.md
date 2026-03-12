@@ -35,4 +35,5 @@ If the project has a vision doc, tell the agent to consult it when a task touche
 ## References
 
 - Read `references/agents-template.md` before drafting.
+- Read `references/agent-flywheel-template.md` when the project should follow an Agent Flywheel-style orchestration pattern with Paperclip as the high-level board.
 - Read `references/research-notes.md` for rationale.
