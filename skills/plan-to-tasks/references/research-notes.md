@@ -2,6 +2,7 @@
 
 Task-spec best practices used here:
 - treat plan-to-tasks as a compilation step from milestone verification points into executable slices
+- when the project is in build mode, default to code-producing tasks rather than planning tasks
 - break large goals into narrow, testable tasks
 - include enough context that the agent does not need to rediscover the whole project
 - state boundaries, non-goals, and escalation points clearly

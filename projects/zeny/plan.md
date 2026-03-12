@@ -133,14 +133,21 @@ Build the first version of Zeny: a zero-config hosted Telegram AI agent product 
 - The wildcard domain / TLS path needs concrete operational design before shipping
 
 ### Open questions
-- Which web stack should power the customer-facing app: reuse Infoclaw patterns or keep a dedicated lightweight app?
-- Where should encrypted secrets live in v1?
-- What exact provider abstraction is worth building now versus later?
-- Should pre-warmed servers be a v1 feature or deferred until demand proves it necessary?
-- Should DigitalOcean support exist in code from day one or only as a future interface point?
+- Exact DNS/TLS provider choice for wildcard subdomains if not handled in the first coding slice
+- Final retention window and operator UX for suspended/deleted instances after billing failure
+- Exact container registry setup if not already available at implementation time
+
+## Build-time defaults
+- Web stack: dedicated Next.js 16 app in `apps/web`
+- Secrets in v1: encrypt sensitive values at rest in the control-plane data store; do not expose raw tokens after onboarding
+- Provider abstraction: keep it narrow and code to a Hetzner-first interface; defer broader abstraction until needed
+- Pre-warmed servers: defer from the first implementation slice unless provisioning latency proves unacceptable
+- Secondary providers: do not implement DigitalOcean in the first coding slice
 
 ## Task seeding notes
 Seed the first implementation tasks around:
-1. Repo and project operating setup for Zeny
-2. Technical architecture normalization into code-facing docs and service boundaries
-3. First concrete provisioning slice: Hetzner service + cloud-init contract + NanoClaw runtime contract
+1. Bootstrap the Zeny web app/workspace and core project structure
+2. Implement the control-plane data model and persistence layer
+3. Implement Stripe webhook intake with signature verification and queued provisioning trigger
+4. Implement Hetzner provisioning service plus cloud-init renderer
+5. Implement NanoClaw runtime contract, Telegram token validation, and health verification primitives

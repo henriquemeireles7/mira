@@ -16,7 +16,9 @@ Turn a plan into execution-ready tasks.
 5. Create the minimum useful next tasks, not the whole universe.
 6. Make each task independently understandable.
 7. Treat this as a compilation step: convert milestone verification points into small, dependency-aware tasks.
-8. Prefer 3-7 tasks at a time unless the user asks for a full backlog.
+8. If the project is already in build mode, emit coding/build tasks, not planning/decision tasks.
+9. Do not create "decide", "explore", or "normalize" tasks unless the user explicitly asks for planning/research work or the project is genuinely blocked on an unresolved decision.
+10. Prefer 3-7 tasks at a time unless the user asks for a full backlog.
 
 ## Task rules
 
