@@ -11,26 +11,35 @@ Turn a plan into execution-ready tasks.
 
 1. Read `plan.md` first.
 2. Read `AGENTS.md` for the project if it exists.
-3. Extract the first milestone only.
-4. Create the minimum useful next tasks, not the whole universe.
-5. Make each task independently understandable.
-6. Prefer 3-7 tasks at a time unless the user asks for a full backlog.
+3. Read `vision.md` when product intent matters for task framing.
+4. Extract the first milestone only unless the user asks for a broader backlog.
+5. Create the minimum useful next tasks, not the whole universe.
+6. Make each task independently understandable.
+7. Treat this as a compilation step: convert milestone verification points into small, dependency-aware tasks.
+8. Prefer 3-7 tasks at a time unless the user asks for a full backlog.
 
 ## Task rules
 
 Each task must include:
-- objective
+- title with verb + object + boundary
+- objective / task intent
 - why it matters now
 - exact files/systems to read first
+- plan anchor or milestone reference
+- likely files to change
+- dependencies / blocked-by state when relevant
 - constraints / non-goals
 - concrete output
 - acceptance criteria
+- verification commands / green definition
 - handoff note (what the next task depends on)
 
 ## Context rule
 
 Assume the assignee may only have the task text plus repo files. Put the critical context inside the task.
-Reference `plan.md` and project `AGENTS.md` explicitly in every task.
+Reference `plan.md` and project `AGENTS.md` explicitly in every task, and reference `vision.md` when product intent matters.
+Use stable plan section anchors or milestone names instead of fragile line references.
+Put only time-sensitive, non-obvious, or verification-critical context in the task body; keep durable truth in repo files.
 
 ## References
 

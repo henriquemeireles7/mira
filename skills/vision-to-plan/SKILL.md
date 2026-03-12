@@ -17,36 +17,41 @@ Turn a vision doc into an implementation plan that another agent can execute saf
    - constraints
    - pricing/business model if relevant
    - stack/infrastructure decisions already made
-3. Separate facts from assumptions.
+3. Separate facts, assumptions, and open questions.
 4. Write a plan that is execution-facing, not pitch-facing.
 5. Keep the plan opinionated. Make decisions when the source is strong; mark open questions when it is not.
 6. Prefer phases and milestones over vague backlog dumps.
+7. Make verification first-class: every milestone should say how to prove it is green.
+8. Record major decisions in ADR-style form or ADR links when the plan depends on them.
 
 ## Output shape
 
 Write `plan.md` with these sections:
-- Goal
-- Product scope
+- Status / owners / links
+- Product intent
 - Non-goals
-- Users and primary jobs
-- Success criteria
-- Architecture decisions
-- System components
+- Constraints and invariants
+- Current state
+- Proposed architecture
+- System components / contracts
 - Data model / persistent state
 - External services and providers
-- Security / reliability requirements
-- Delivery phases
-- Milestone checklist
-- Risks and open questions
+- Sequencing by milestone
+- Verification per milestone
+- Open questions
+- Risks and mitigations
 - Task seeding notes
 
 ## Quality rules
 
 - Preserve source decisions unless they are internally inconsistent.
 - Call out assumptions explicitly.
+- Make non-goals explicit; do not bury them.
+- Make open questions explicit; do not let the agent silently invent requirements.
 - Include enough technical detail that a coding agent can make local decisions without drifting.
+- Be rigid about outcomes, invariants, boundaries, and verification; be flexible about internal implementation details unless they are hard constraints.
 - Do not jump straight to tickets here; end with task-seeding notes only.
-- Keep it concise and implementation-biased.
+- Keep it concise and implementation-biased. If the plan grows too large, move detail into linked ADRs or project docs.
 
 ## References
 

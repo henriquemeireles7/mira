@@ -1,25 +1,25 @@
 # Plan Template
 
-## Goal
-One paragraph: what this project must achieve now.
+## Status
+- status
+- owners
+- last updated
+- links
 
-## Product scope
-Bullet the MVP scope only.
+## Product intent
+Problem, target users, success definition, key journeys.
 
 ## Non-goals
-Bullet what is explicitly out for v1.
+Bullet what is explicitly out for now.
 
-## Users and primary jobs
-List the main user and the job-to-be-done.
+## Constraints and invariants
+Security, compatibility, performance, approval-triggering areas.
 
-## Success criteria
-Use measurable bullets where possible.
+## Current state
+What exists today and the known pain points.
 
-## Architecture decisions
-Capture the chosen stack, hosting, data, auth, and integration decisions.
-
-## System components
-List the major services/modules and what each owns.
+## Proposed architecture
+Components, contracts, data flow, error handling, ADR links.
 
 ## Data model / persistent state
 List what must be stored and where.
@@ -27,17 +27,14 @@ List what must be stored and where.
 ## External services and providers
 List required vendors, APIs, and why they are used.
 
-## Security / reliability requirements
-Capture secrets, auth, webhook, backup, and monitoring needs.
+## Sequencing
+Use milestone sections with goal, scope, deliverables, verification.
 
-## Delivery phases
-Use Phase 0 / 1 / 2... with concrete outcomes.
+## Open questions
+Track unknowns with owner / decision path.
 
-## Milestone checklist
-Use checkboxes for milestone-level outcomes, not granular dev tasks.
-
-## Risks and open questions
-Separate known risks from undecided items.
+## Risks and mitigations
+Separate known risks from mitigations and detection signals.
 
 ## Task seeding notes
 List the first task buckets that should later become Paperclip issues.

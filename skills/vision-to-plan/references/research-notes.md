@@ -1,8 +1,10 @@
 # Research Notes
 
 Key best-practice ideas used here:
+- use a stable truth hierarchy: vision.md -> plan.md -> tasks -> AGENTS.md
 - turn vision into measurable goals and explicit outcomes
-- prefer roadmap phases over feature laundry lists
+- make non-goals, assumptions, open questions, and risks first-class
+- prefer milestone verification loops over feature laundry lists
 - preserve alignment between business model, user value, and implementation order
-- call out dependencies and risks early
-- keep the plan readable by both humans and coding agents
+- record major decisions in ADR-style form so agents do not re-litigate them later
+- keep the plan readable by both humans and coding agents with progressive disclosure, not monoliths
