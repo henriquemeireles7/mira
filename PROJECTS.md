@@ -69,6 +69,11 @@
 - Folder: `projects/henry-kaz`
 - Focus: Personal brand site and related assets
 
+### K) ClawQA
+- Maps to: New company / software wedge
+- Folder: `projects/clawqa`
+- Focus: B2A software that reviews, scores, and improves agent-built work before it ships
+
 ## Architecture Decisions
 
 - OpenClaw workspace files remain Mira's identity and memory layer.

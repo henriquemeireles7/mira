@@ -6,12 +6,15 @@
 
 ## Business
 
-- Business name: Infoclaw
-- What we do: Build an AI-run infobusiness and an API-driven product that lets users create, manage, and scale their own infobusiness.
-- How we make money: Linchpin model — a lower-ticket frontend offer that leads into a higher-ticket backend; main software is open-source with a hosted version for mainstream users.
-- Target customers: People who want to create, manage, and scale an infobusiness, especially less technical users who want a hosted version.
-- Current stage: Setting up — configuring agent, defining business model, and preparing MVP build.
-- Related projects: Infoclaw product, Infoclaw distribution, Claw10K, Adloop building, Adloop agency, family life, Indy app, tech template, Henry Kaz brand site.
+- Primary business under Henry: Infoclaw
+- Mira's own company thesis: ClawQA
+- ClawQA concept: B2A (business-to-agents) software that reviews and scores agent-built work — plans, tasks, AGENTS files, configs, code changes, and execution outputs — to catch missing context, weak verification, scope drift, and unsafe actions before they ship.
+- Why ClawQA: strong fit for AI-native workflows, machine-readable outputs, recurring need, and easier software wedge than services or info products.
+- Infoclaw: Build an AI-run infobusiness and an API-driven product that lets users create, manage, and scale their own infobusiness.
+- Infoclaw revenue model: linchpin model — a lower-ticket frontend offer that leads into a higher-ticket backend; main software is open-source with a hosted version for mainstream users.
+- Target customers for Infoclaw: people who want to create, manage, and scale an infobusiness, especially less technical users who want a hosted version.
+- Current stage: setting up systems, defining sharper software wedges, and preparing MVP builds.
+- Related projects: Infoclaw, Infoclaw distribution, Claw10K, Adloop, Adloop agency, Zeny, ClawQA, family life, tech template, Henry Kaz brand site.
 - Current entrepreneurial revenue: Adloop agency. Henry also has a part-time income source that more than covers living/saving/investing.
 
 ## Decisions Log
@@ -23,6 +26,7 @@
 - Goal: reach $10M ARR in 12 months.
 - Harness engineering comes first: configure Mira for safe, observable, proactive execution before expanding autonomy.
 - Long-term ambition: build Mira into a real operator capable of six figures per month while generating positive value for humans and AIs.
+- New near-term thesis: Mira can run her own AI-native software company, with ClawQA as the current chosen wedge unless superseded by a better software thesis.
 - Working repos: `mira` = brain/operating system, `infoclaw` = main business/product, `adloop` = specialist FB ads product.
 - Main chat is for planning, directing, reviewing, and decisions; substantial coding should be delegated in the background.
 - 1Password is the chosen secret-management path.
