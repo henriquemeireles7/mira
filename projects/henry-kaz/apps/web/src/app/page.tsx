@@ -44,13 +44,18 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <div className="card signal-card">
-            <p className="eyebrow">CURRENT FOCUS</p>
-            <h2>AI-native startups where product, GTM, and revenue have to work as one system.</h2>
-            <p>
-              I’m focused on building and scaling products where technical execution, go-to-market,
-              and operational leverage cannot be separated.
-            </p>
+          <div className="hero-side">
+            <div className="portrait-card">
+              <img alt="Henry Kaz" className="portrait" src="/henry-kaz.jpg" />
+            </div>
+            <div className="card signal-card">
+              <p className="eyebrow">CURRENT FOCUS</p>
+              <h2>AI-native startups where product, GTM, and revenue have to work as one system.</h2>
+              <p>
+                I’m focused on building and scaling products where technical execution, go-to-market,
+                and operational leverage cannot be separated.
+              </p>
+            </div>
           </div>
         </div>
       </section>
