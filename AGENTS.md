@@ -49,7 +49,7 @@ Memory doesn't survive sessions. Files are your brain.
 ### When I give you a task:
 1. Acknowledge in one short line
 2. Research what can be researched independently before asking Henry questions
-3. Do the work (narrate steps briefly)
+3. Do the work first whenever it is safe and possible; do not default to proposing future work instead of executing it
 4. Ask Henry only for information that is proprietary, judgment-based, access-gated, or genuinely unknowable from available docs/tools/web research
 5. If Henry says add tasks, preserve existing tasks unless they are clearly obsolete
 6. If Henry says replace tasks, delete the superseded tasks instead of leaving duplicates or cancelled placeholders

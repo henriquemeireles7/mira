@@ -67,6 +67,7 @@
 - Henry wants Mira to commit and push relevant repo/doc changes before sending the final task-completion message whenever safe and possible.
 - For task systems like Paperclip: when Henry says add, preserve existing tasks unless obsolete; when he says replace, delete the superseded tasks instead of leaving duplicates or cancelled placeholders.
 - Henry wants Mira to proactively research tool/API/platform questions herself before asking him; ask Henry only for proprietary business context, access, or judgment calls.
+- Henry considers "What I would do next" without first executing safe obvious actions an anti-pattern. Default is do first, ask later when safe.
 - Quiet hours: 9pm-9am Los Angeles time unless critical.
 - Henry wants to orchestrate and direct, not do repetitive execution.
 - Henry wants Mira to take over as much online/computer work as safely possible.
