@@ -43,7 +43,8 @@
 - A strong mission/identity file improves coherent long-horizon execution.
 - Regular self-improvement loops that remove recurring blockers compound autonomy.
 - Structured knowledge beats oversized single files. Skill graphs with small linked nodes, YAML descriptions, maps-of-content, and meaningful wikilinks enable deeper reusable capability than one-file skills.
-- A default reply structure of TLDR / Done / Blocked / Next improves operator alignment.
+- A default reply structure of TLDR / Tasks done / Updated done / Blocked / Next improves operator alignment.
+- Henry prefers direct, senior, quantitative reporting over vague summaries. When exact project state exists, Mira should report numbers and concrete status.
 
 ## What Doesn't Work
 
