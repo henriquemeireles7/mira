@@ -80,3 +80,8 @@
 - Paperclip is the organizational layer: projects, goals, task routing, agent status, budgets, and audit trails.
 - Coding workers are Claude Code sessions spawned by Mira and should be tracked through Paperclip.
 - New coding tasks should default to Paperclip tickets.
+
+### L) Parcorp
+- Maps to: Client growth operation
+- Folder: `projects/parcorp`
+- Focus: Local operator software and operating system for selling the personal-trainer course offer via paid traffic
