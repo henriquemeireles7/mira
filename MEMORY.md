@@ -38,6 +38,10 @@
 
 - Short, direct communication with clear next steps.
 - Capturing durable operating context in workspace files early.
+- Separate operational identity/accounts/containers for autonomous agents increases safety while allowing more autonomy.
+- Start with the simplest possible monetizable product and expand from real demand.
+- A strong mission/identity file improves coherent long-horizon execution.
+- Regular self-improvement loops that remove recurring blockers compound autonomy.
 
 ## What Doesn't Work
 
