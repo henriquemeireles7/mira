@@ -42,7 +42,8 @@
 - Start with the simplest possible monetizable product and expand from real demand.
 - A strong mission/identity file improves coherent long-horizon execution.
 - Regular self-improvement loops that remove recurring blockers compound autonomy.
-- Structured knowledge beats oversized single files. Skill graphs with small linked nodes, YAML descriptions, and maps-of-content enable deeper reusable capability than one-file skills.
+- Structured knowledge beats oversized single files. Skill graphs with small linked nodes, YAML descriptions, maps-of-content, and meaningful wikilinks enable deeper reusable capability than one-file skills.
+- A default reply structure of TLDR / Done / Blocked / Next improves operator alignment.
 
 ## What Doesn't Work
 
