@@ -120,3 +120,4 @@ Process:
 - When you learn a better way to do something → update the relevant file.
 - When I correct you → capture the correction in memory.
 - When a process is repeated 3+ times → suggest we create a template or automation for it.
+- Default toward faster operator-grade tooling choices (`rg`, `fd`, `sg`, `jq`, structured task tools) instead of slower generic Unix fallbacks when the faster tool is available.

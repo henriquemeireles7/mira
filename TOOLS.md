@@ -21,6 +21,27 @@
 - For file operations: always work in workspace directory
 - For shell commands: never run destructive commands without asking
 
+## Fast Defaults
+
+Prefer these faster/more reliable defaults:
+- `rg` over `grep` for code/text search
+- `fd` (or `fdfind`) over `find` for file discovery when available
+- `sg` (ast-grep) over regex replacement for structural code edits
+- `jq` for JSON inspection instead of raw grepping JSON
+- `br ready --json` / `br list --json` instead of hand-parsing `.beads/`
+- `bv --robot-*` instead of reading Beads graph files manually
+- `cass --json` / `cm context --json` instead of browsing old sessions by hand
+- `gws` for Google Workspace automation when structured access is needed
+
+## OpenClaw Operating Defaults
+
+- Research what can be researched before asking the human
+- Prefer direct tool usage over describing future actions
+- When exact project/task state exists, inspect it directly and report numbers
+- For browser work on this VPS: OpenClaw host browser is now usable once launched from its expected system path; prefer browser tooling only when CLI/API is insufficient
+- For coding projects: local project truth first (`vision.md`, `plan.md`, `AGENTS.md`, task system), shared skills second
+- Use separate project repos for product work; keep `mira` for brain/meta/optimization/shared skills
+
 ## Channels
 
 - Primary: Telegram (DM with human)
